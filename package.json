@@ -2,24 +2,36 @@
   "name": "claude-sessions",
   "version": "0.1.0",
   "private": true,
+  "description": "Lista e limpa as sessoes do Claude Code salvas em ~/.claude/projects",
+  "author": "Petterson <petter@squadworks.club>",
+  "homepage": "https://github.com/pettersonPadilha/claude-sessions",
+  "main": "electron/main.js",
+  "desktopName": "claude-sessions.desktop",
   "scripts": {
     "dev": "next dev",
+    "dev:electron": "electron .",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "prepare:server": "node scripts/prepare-server.mjs",
+    "dist:linux": "next build && pnpm prepare:server && electron-builder --linux deb"
   },
-  "dependencies": {
-    "next": "16.2.12",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+  "pnpm": {
+    "onlyBuiltDependencies": ["electron"]
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^43.0.0",
+    "electron-builder": "^26.0.12",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

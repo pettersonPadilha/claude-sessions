@@ -1,0 +1,38 @@
+appId: club.squadworks.claude-sessions
+productName: Sessoes do Claude
+copyright: Copyright (c) 2026 Petterson
+
+directories:
+  output: release
+  buildResources: build
+
+# Só o shell do Electron vai para o asar. O servidor Next fica fora dele
+# (extraResources) porque precisa ler .next/static e escrever cache em disco.
+files:
+  - electron/**
+  - package.json
+
+# build-server/ e montado por scripts/prepare-server.mjs e copiado para
+# resources/app-server pelo hook afterPack (extraResources filtra node_modules).
+afterPack: scripts/after-pack.js
+
+linux:
+  # Sem isso o GNOME nao liga a janela ao lancador (icone generico na dock).
+  syncDesktopName: true
+  target:
+    - deb
+  category: Utility
+  synopsis: Gerenciador das sessoes do Claude Code
+  description: >-
+    Lista as sessoes salvas em ~/.claude/projects com titulo, projeto, data e
+    tamanho, e permite mover para a lixeira, restaurar ou apagar de vez.
+  desktop:
+    entry:
+      Name: Sessoes do Claude
+      Comment: Lista e limpa as sessoes do Claude Code
+      Keywords: claude;sessions;cleanup;
+
+deb:
+  packageName: claude-sessions
+  priority: optional
+  maintainer: Petterson <petter@squadworks.club>
